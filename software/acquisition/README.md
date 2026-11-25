@@ -21,6 +21,7 @@ Le pilote **NI-DAQmx** doit être installé séparément pour la USB-6210.
 | `instruments.yaml` | Adresses IP et protocole de chaque instrument |
 | `instruments.py` | Fonctions communes : lecture de la config, ouverture des connexions VISA |
 | `idn_check.py` | Vérifie que chaque instrument répond à `*IDN?` |
+| `p01_acquisition.py` | Expérience P0.1 : plancher de bruit, stabilité et vérification croisée de la USB-6210 (`--simulation`, `--essai`) |
 
 ## Vérification des instruments
 

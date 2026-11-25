@@ -43,6 +43,9 @@ site/.astro/
 # experiments/**/data/raw/*.bin
 # experiments/**/data/raw/*.tdms
 
+# Essais à blanc et simulations des scripts d'acquisition (non versionnés)
+experiments/*/essais/
+
 # --- Contenu tiers non redistribuable ---
 # Transcription intégrale d'une entrevue (droits de l'auteur) : conservée localement seulement
 docs/references/gcp_nelson_entrevue_2018/transcription.txt
