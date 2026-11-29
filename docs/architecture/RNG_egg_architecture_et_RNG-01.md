@@ -238,6 +238,18 @@ Le RNG-01 **garde tout brut** — on caractérise d'abord le biais réel de la s
 
 ---
 
+### 3.13 Télémétrie analogique des covariables (MCP3424)
+
+Module DFRobot DFR0316 (MCP3424, 4 voies différentielles, 18 bits, I²C) **en main**. Il n'échantillonne pas le bruit (trop lent) : il journalise lentement les grandeurs qui peuvent faire dériver le biais — tension V_EB du nœud avalanche, température, mi-rail 6 V, rapport cyclique moyen du comparateur.
+
+- Placé **côté analogique** (3,3 V linéaire), I²C à travers un isolateur au déploiement ; masse commune tolérée au banc comme écart noté au protocole.
+- Fichier `COVAR` séparé de RAW_A / RAW_B / XOR.
+- Le trafic I²C est lui-même traité comme facteur confondant (horodatage et test pré-enregistré).
+
+Détails, schémas et calculs : [`telemetrie_analogique.md`](telemetrie_analogique.md) (proposition du 2026-11-28).
+
+---
+
 ## 4. Plan de caractérisation au NI USB-6210
 
 Le 6210 (**250 kS/s, 16 bits**, Nyquist 125 kHz) couvre largement la bande 1–30 kHz. Caractériser **avant** de figer quoi que ce soit.
