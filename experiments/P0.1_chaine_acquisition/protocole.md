@@ -7,12 +7,12 @@
 | Champ | Valeur |
 |---|---|
 | Identifiant | P0.1 |
-| Version | 1.0 |
+| Version | 1.1 |
 | Auteur | Steve Beaulieu, ing. |
 | Date de rédaction | 2026-11-24 |
-| Commit de gel | Commit « P0.1 : gel du protocole v1.0 » (le hash est consigné dans les métadonnées de chaque mesure et dans le rapport) |
+| Commit de gel | v1.0 : commit « P0.1 : gel du protocole v1.0 » ; v1.1 : commit « P0.1 : révision v1.1 du protocole » (le hash est consigné dans les métadonnées de chaque mesure et dans le rapport) |
 | Dossier de l'expérience | `experiments/P0.1_chaine_acquisition/` |
-| Prérequis | Poste `daq-win11` opérationnel ; `idn_check.py` OK sur les 4 Siglent ; autotest NI MAX de `Dev1` réussi |
+| Prérequis | Poste `daq-win11` opérationnel ; `idn_check.py` OK sur les 4 Siglent ; autotest NI MAX de `Dev1` réussi ; InterfaceKit Phidget 1018 transmise à la VM (port `3-9.4`) et sonde 1124 reconnue |
 
 ## 1. Objectif
 
@@ -84,7 +84,8 @@ Aucun circuit RNG. Bornier à vis de la USB-6210, voie **ai0 en différentiel** 
 | NI USB-6210 (`Dev1`, SN 013271B1) | Mesure | Voie `Dev1/ai0`, différentielle. Parties A et témoins : 100 kS/s, 60 s par gamme (témoins : 10 s). Partie B : 10 kS/s, 3600 s. Partie C : 10 kS/s, 1 s par point |
 | SPD3303X-E (192.168.1.53) | Source continue (partie C) | CH1, limite de courant 10 mA ; CH2 et CH3 éteints |
 | SDM3045X (192.168.1.51) | Référence de comparaison (partie C) | DCV, gamme fixe adaptée au point, vitesse lente, impédance d'entrée > 10 GΩ si offerte ; 10 lectures par point |
-| `daq-win11` (VM 220) | Pilotage et enregistrement | NI-DAQmx 2026 Q4, environnement conda `rng` |
+| Phidget InterfaceKit 8/8/8 (1018) + sonde Phidget 1124 | Température ambiante (covariable) | Voie analogique 0, lecture toutes les 10 s pendant toute la session ; sonde placée à environ 30 cm de la 6210, à la hauteur du banc, à l'écart des sources de chaleur |
+| `daq-win11` (VM 220) | Pilotage et enregistrement | NI-DAQmx 2026 Q4, Phidget22, environnement conda `rng` |
 
 Les identités (`*IDN?`, numéro de série et température interne de la 6210 si
 disponible) sont relevées automatiquement dans les métadonnées de chaque fichier.
@@ -93,7 +94,8 @@ disponible) sont relevées automatiquement dans les métadonnées de chaque fich
 
 - **Indépendantes :** gamme d'entrée (±0,2 / ±1 / ±10 V) ; tension appliquée (partie C) ; temps (partie B).
 - **Dépendantes :** moyenne, RMS, DSP, raies, résidus, écart avec le SDM.
-- **Covariables consignées :** température ambiante (manuelle ou BME680), température
+- **Covariables consignées :** température ambiante (sonde Phidget 1124, toutes les 10 s ;
+  relevé manuel en début et en fin de session comme contrôle), température
   interne de la 6210 si disponible, heure, état des autres équipements du bureau
   (chauffage, éclairage, chargeurs, autres VM actives sur `pve-bureau`).
 - **Maintenues constantes :** câblage, port USB, poste d'acquisition, version du logiciel.
@@ -111,7 +113,7 @@ disponible) sont relevées automatiquement dans les métadonnées de chaque fich
    **Réchauffement : 30 min.**
 2. Si NI MAX le propose : **auto-étalonnage** de `Dev1` après le réchauffement. Consigner
    le résultat et la date dans le journal. Sinon, consigner « non disponible ».
-3. Relever la température ambiante.
+3. Relever la température ambiante à la main (contrôle de la sonde 1124). Placer la sonde 1124.
 4. Câbler la configuration **CC**. Photo.
 5. **Témoin de début** (10 s, ±0,2 V).
 6. **Partie A** : 60 s à 100 kS/s sur ±0,2 V, puis ±1 V, puis ±10 V.
@@ -130,7 +132,9 @@ disponible) sont relevées automatiquement dans les métadonnées de chaque fich
 11. Relever la température ambiante. Calculer les SHA-256 de tous les fichiers bruts.
 
 Les étapes 5 à 11 sont exécutées par le script `software/acquisition/p01_acquisition.py`,
-qui marque une pause et attend une confirmation aux étapes de recâblage.
+qui marque une pause et attend une confirmation aux étapes de recâblage. Le script
+journalise la sonde 1124 du début à la fin de la session (fichier `*_ambiance.csv`) et
+inscrit sa dernière valeur dans chaque fiche de métadonnées.
 
 Convention de nommage : `AAAAMMJJ-HHMMSS_P0.1_<partie>_<gamme>_<essai>.<ext>` et son
 fichier `.meta.yaml` (gabarit `software/templates/mesure.meta.yaml`).
@@ -192,3 +196,4 @@ décalage ≈ +20 µV (±1 V) et ≈ +23 µV (±0,2 V) ; bruit ≈ 1 LSB à ±1 
 | Version | Date | Modification | Justification |
 |---|---|---|---|
 | 1.0 | 2026-11-25 | Version initiale, relue et approuvée par S. Beaulieu | — |
+| 1.1 | 2026-11-29 | Ajout de la sonde d'ambiance Phidget 1124 (InterfaceKit 1018) en covariable continue ; relevé manuel conservé comme contrôle | Décidée **avant toute mesure** : remplace un relevé manuel ponctuel par un journal continu. Ne modifie ni les critères C1 à C8, ni l'analyse pré-enregistrée. |
