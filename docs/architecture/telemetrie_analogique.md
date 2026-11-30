@@ -30,7 +30,7 @@ Valeurs reprises de `RNG_egg_architecture_et_RNG-01.md` (§3.3, §3.6, §3.11) :
 | Voie | Grandeur | Conditionnement | PGA | Mode | Pleine échelle utile |
 |---|---|---|---|---|---|
 | CH1 | Tension de la jonction B-E (nœud avalanche) | Diviseur 10 MΩ / 2,2 MΩ + 100 nF, suiveur LMC6482 | ×1 | 18 bits | nœud 0–11,3 V |
-| CH2 | Température du montage | Pont complet NTC 10 kΩ (B ≈ 3950) | ×1 | 16 ou 18 bits | −30 à +60 °C |
+| CH2 | Température du montage | Pont complet NTC 10 kΩ MF52-103 (B = 3435) | ×1 | 16 ou 18 bits | −30 à +60 °C |
 | CH3 | Mi-rail V_A/2 (seuil du LM393) | Diviseur 27 kΩ / 10 kΩ + 1 µF | ×1 | 18 bits | mi-rail 0–7,5 V |
 | CH4 | Rapport cyclique moyen des bits | Tampon HC14 → RC 10 kΩ / 10 µF, différentiel contre VDD/2 | ×8 | 18 bits | D = 0,5 ± 0,078 |
 
@@ -59,8 +59,9 @@ nœud B-E ──[10 MΩ]──┬──► LMC6482 (+)   suiveur ──► CH1+
                   GND                            GND
 ```
 - Sortie différentielle = 3,3 V × (r − 0,5) : nulle à 25 °C, donc peu sensible au rail près de la température nominale.
-- Sensibilité ≈ 37 mV/K à 25 °C → 2 mK par LSB en 16 bits. On cherche la **stabilité relative**, pas l'exactitude absolue.
-- Bornes : −30 °C → ≈ −1,49 V ; +60 °C → ≈ +0,99 V. Dans ±2,048 V à PGA ×1.
+- NTC en main : **MF52-103, 10 kΩ à 25 °C, B = 3435** (générique ; B et tolérance à vérifier en P0.2).
+- Sensibilité ≈ 32 mV/K à 25 °C → 2 mK par LSB en 16 bits. On cherche la **stabilité relative**, pas l'exactitude absolue.
+- Bornes : −30 °C → ≈ −1,42 V ; +60 °C → ≈ +0,89 V. Dans ±2,048 V à PGA ×1.
 - Auto-échauffement ≈ 0,27 mW → ≈ 0,2 K de décalage constant ; acceptable. Coller la NTC sur la carte, près du 2N3904.
 
 ### CH3 — mi-rail
@@ -134,8 +135,38 @@ Le Pi a déjà des rappels de 1,8 kΩ sur SDA/SCL ; si la carte en ajoute, le pa
 
 ## 9. À commander / à vérifier
 
-- NTC 10 kΩ B3950 (×2, une par œuf de banc)
+- ~~NTC 10 kΩ B3950~~ → NTC MF52-103 (B = 3435) déjà en main
 - Résistances 10 MΩ et 2,2 MΩ 1 % à faible coefficient de température
 - Condensateurs film 10 µF et 1 µF (pas de céramique X7R sur CH4 : effet piézo et dérive)
 - Isolateur I²C ISO1540 ou ADuM1250 (déploiement)
 - Confirmer sur la fiche Microchip : impédance d'entrée vs PGA et cadence
+
+## 10. Capteurs de covariables retenus (décision du 2026-11-29)
+
+Principe : commencer simple, sur le poste d'acquisition lui-même, puis ajouter des
+capteurs quand le montage en a besoin.
+
+| Grandeur | Capteur | Lu par | Cadence | Quand |
+|---|---|---|---|---|
+| Température de la USB-6210 | Capteur interne (DAQmx `cal_dev_temp`) | Chaque fichier d'acquisition | Par acquisition | En place (P0.1) |
+| Ambiance du banc | Phidget 1124 | InterfaceKit Phidget 1018 sur `daq-win11` (USB, port `3-9.4`) | 10 s | P0.1 (protocole v1.1) |
+| Température de la source | LM35 collé près du 2N3904 (alimenté ≥ 4 V ; 75 Ω + 1 µF en sortie) | Voie supplémentaire de la USB-6210, dans la même tâche que le signal | Avec le signal | J1.1 |
+| Ambiance fine (T, HR, P) | SHT35 (Seeed 101020592) + DPS310 (Seeed Grove) ; BME688 (DFRobot SEN0617, sans chauffage de gaz) en contrôle croisé | UNO Q sur le réseau (I²C Grove), horodatage NTP | 10 s | Avant les longues campagnes |
+| Télémétrie de l'œuf | NTC MF52-103 ou LM35, etc. | MCP3424 (sections 1 à 9) | 10 s | Phase 2 |
+| Référence de température | PT100 (origine inconnue) vérifiée au point de glace + SDM3045X | Script SCPI | Séances de comparaison seulement | P0.2 |
+
+Réserve et usages particuliers :
+- MPL3115A2 (Adafruit) : réserve de pression, ou capteur du 2ᵉ œuf.
+- Thermocouple K (MAX31856 Adafruit 3263, ou SDM3045X) : essais hors de la plage ambiante (RNG-03) ; jamais près du nœud de la source (pointe métallique).
+- Arduino Nano 33 BLE Sense (ABX00031) : capteur facultatif de vibrations et de sons, à l'écart du banc (radio Bluetooth).
+
+Écartés :
+- DHT11 : trop imprécis (±2 °C, résolution 1 °C).
+- SensorPush HTP.xw : sans fil (Bluetooth), données hors de la chaîne ; à tenir loin du banc pendant les campagnes.
+
+**P0.2 — comparaison des capteurs de température (à rédiger)** : vérification des PT100 au
+point de glace (glace fondante, 0,0 °C à ±0,1 °C ; correction incluant la résistance des
+fils), puis comparaison côte à côte (PT100 de référence, Phidget 1124, LM35, NTC, puis SHT35,
+DPS310, BME688) pendant 30 à 60 min avec une lente variation de température. Résultat :
+`etalonnage_capteurs.yaml` versionné (décalage et pente par capteur ; B réel des NTC ;
+tri des LM35 authentiques).
