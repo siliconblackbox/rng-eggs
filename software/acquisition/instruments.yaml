@@ -47,7 +47,7 @@ daq:
 
 phidget:
   modele: Phidget InterfaceKit 8/8/8 (1018)
-  numero_serie: null          # à remplir (affiché par le script au premier lancement)
+  numero_serie: 317239        # firmware 904 (Phidget Control Panel, 2026-11-29)
   poste: daq-win11            # VM 220, transmission USB par port host=3-9.4
   capteurs:
     ambiance_1124:            # sonde de température Phidget 1124 (ratiométrique)
