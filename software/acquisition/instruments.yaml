@@ -44,3 +44,12 @@ daq:
     poste: daq-win11            # VM 220, transmission USB par port host=3-9.3
     usb_id: "0403:6014"         # FT232H
     logiciel: WaveForms + WaveForms SDK (dwf)
+
+phidget:
+  modele: Phidget InterfaceKit 8/8/8 (1018)
+  numero_serie: null          # à remplir (affiché par le script au premier lancement)
+  poste: daq-win11            # VM 220, transmission USB par port host=3-9.4
+  capteurs:
+    ambiance_1124:            # sonde de température Phidget 1124 (ratiométrique)
+      canal: 0
+      type: SENSOR_TYPE_1124

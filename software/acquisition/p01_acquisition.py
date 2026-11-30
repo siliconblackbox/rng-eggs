@@ -1,7 +1,7 @@
 """P0.1 — Acquisition : plancher de bruit, stabilité et vérification croisée de la USB-6210.
 
 Exécute les étapes 5 à 11 du protocole
-experiments/P0.1_chaine_acquisition/protocole.md (gel : commit e665c0b).
+experiments/P0.1_chaine_acquisition/protocole.md (v1.1, commit b928c32 ; v1.0 : e665c0b).
 Les étapes 1 à 4 (réchauffement 30 min, auto-étalonnage, température,
 câblage CC) se font à la main AVANT de lancer le script.
 
@@ -10,6 +10,11 @@ Usage (sur daq-win11, environnement conda « rng ») :
     python p01_acquisition.py --essai         # essai à blanc : durées réduites, fichiers dans essais/
     python p01_acquisition.py --simulation    # sans matériel (bruit simulé) : teste la chaîne logicielle
     python p01_acquisition.py --parties A,C   # sous-ensemble (à consigner comme écart au protocole)
+    python p01_acquisition.py --sans-phidget  # sans la sonde d'ambiance 1124 (écart au protocole v1.1)
+
+Ambiance (protocole v1.1) : la sonde Phidget 1124, lue par l'InterfaceKit 1018,
+est journalisée toutes les 10 s pendant toute la session (fichier *_ambiance.csv)
+et sa dernière valeur est inscrite dans chaque fiche .meta.yaml.
 
 Format des données : échantillons bruts int16 (petit-boutiste), une voie,
 fichier .bin + fichier .meta.yaml du même nom. Conversion en volts :
@@ -22,6 +27,7 @@ import csv
 import hashlib
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime
 from pathlib import Path
@@ -33,7 +39,7 @@ ICI = Path(__file__).resolve().parent
 DEPOT = ICI.parents[1]
 EXPERIENCE = "P0.1_chaine_acquisition"
 DOSSIER_EXP = DEPOT / "experiments" / EXPERIENCE
-PROTOCOLE_COMMIT = "e665c0b"
+PROTOCOLE_COMMIT = "b928c32"   # v1.1 (v1.0 : e665c0b)
 VOIE = "ai0"
 
 GAMMES = [0.2, 1.0, 10.0]                     # ±V, gammes de la 6210
@@ -244,12 +250,69 @@ class Simulation:
         return "SIMULATION"
 
 
+# --------------------------------------------------------------------------- ambiance (v1.1)
+class Ambiance:
+    """Journalise la température ambiante toutes les `periode` secondes dans un fil séparé."""
+
+    def __init__(self, lire, chemin: Path, periode: float = 10.0, source: str = ""):
+        self.lire, self.chemin, self.periode, self.source = lire, chemin, periode, source
+        self.derniere: float | None = None
+        self.n = 0
+        self._arret = threading.Event()
+        self._fil = threading.Thread(target=self._boucle, daemon=True)
+
+    def demarrer(self) -> None:
+        with open(self.chemin, "w", newline="", encoding="utf-8") as f:
+            f.write("horodatage,temperature_C,rapport_tension,source\n")
+        self._mesurer()
+        self._fil.start()
+
+    def _mesurer(self) -> None:
+        try:
+            t, ratio = self.lire()
+        except Exception as e:  # noqa: BLE001
+            t, ratio = None, None
+            print(f"     (ambiance : lecture impossible : {e})")
+        self.derniere = t
+        with open(self.chemin, "a", newline="", encoding="utf-8") as f:
+            f.write(f"{maintenant().isoformat(timespec='seconds')},"
+                    f"{'' if t is None else f'{t:.3f}'},{'' if ratio is None else f'{ratio:.6f}'},"
+                    f"{self.source}\n")
+        self.n += 1
+
+    def _boucle(self) -> None:
+        while not self._arret.wait(self.periode):
+            self._mesurer()
+
+    def arreter(self) -> None:
+        self._arret.set()
+        if self._fil.is_alive():
+            self._fil.join(timeout=5)
+        self._mesurer()
+
+
+def lecteur_phidget(cfg: dict):
+    """Ouvre la voie de la sonde 1124 sur l'InterfaceKit 1018 ; renvoie une fonction de lecture."""
+    from Phidget22.Devices.VoltageRatioInput import VoltageRatioInput
+    from Phidget22.VoltageRatioSensorType import VoltageRatioSensorType
+    ch = VoltageRatioInput()
+    if cfg.get("numero_serie"):
+        ch.setDeviceSerialNumber(int(cfg["numero_serie"]))
+    ch.setChannel(int(cfg["capteurs"]["ambiance_1124"]["canal"]))
+    ch.openWaitForAttachment(5000)
+    ch.setSensorType(VoltageRatioSensorType.SENSOR_TYPE_1124)
+    time.sleep(0.5)  # première valeur disponible
+    identite = f"Phidget {ch.getDeviceName()} SN {ch.getDeviceSerialNumber()}, voie {ch.getChannel()}, sonde 1124"
+    return (lambda: (float(ch.getSensorValue()), float(ch.getVoltageRatio()))), identite
+
+
 # --------------------------------------------------------------------------- métadonnées
 class Session:
     def __init__(self, args, dossier: Path, daq, idn: dict):
         self.args, self.dossier, self.daq, self.idn = args, dossier, daq, idn
         self.type = "essai_preliminaire" if (args.essai or args.simulation) else "mesure"
         self.fichiers: list[dict] = []
+        self.ambiance: Ambiance | None = None
         self.protocole_commit = git("rev-parse", PROTOCOLE_COMMIT) or PROTOCOLE_COMMIT
         self.logiciel_commit = commit_logiciel()
 
@@ -277,8 +340,13 @@ class Session:
                 "format": "int16 brut petit-boutiste, V = somme(c[i]*brut**i)",
                 "temperature_carte_C": self.daq.temperature(), **info,
             },
-            "environnement": {"temperature_C_debut_session": self.args.temp_debut,
-                              "remarques": self.args.remarques},
+            "environnement": {
+                "temperature_C": (None if not self.ambiance or self.ambiance.derniere is None
+                                  else round(self.ambiance.derniere, 3)),
+                "source_temperature": (self.ambiance.source if self.ambiance
+                                       else "manuelle (début de session)"),
+                "temperature_C_manuelle_debut_session": self.args.temp_debut,
+                "remarques": self.args.remarques},
         }
         if extra:
             m.update(extra)
@@ -313,6 +381,8 @@ def main() -> int:
     p.add_argument("--essai", action="store_true", help="durées réduites, fichiers dans essais/")
     p.add_argument("--simulation", action="store_true", help="sans matériel (implique --essai)")
     p.add_argument("--parties", default="A,B,C", help="sous-ensemble de A,B,C (défaut : tout)")
+    p.add_argument("--sans-phidget", action="store_true",
+                   help="ne pas lire la sonde d'ambiance 1124 (écart au protocole v1.1)")
     p.add_argument("--oui", action="store_true", help="aucune question (tests seulement)")
     p.add_argument("--sortie", type=Path, help="dossier de sortie (tests seulement)")
     args = p.parse_args()
@@ -343,15 +413,27 @@ def main() -> int:
         sim = Simulation()
         daq = spd = sdm = sim
         idn = {"daq": sim.identite(), "spd": "SIMULATION", "sdm": "SIMULATION"}
+        lire_amb = None if args.sans_phidget else (
+            lambda: (21.0 + 0.01 * sim.rng.normal(), 0.37 + 1e-4 * sim.rng.normal()))
+        if lire_amb:
+            idn["ambiance"] = "SIMULATION (sonde 1124 fictive)"
     else:
         from instruments import charger_config
         cfg = charger_config()
         daq = DaqReel(cfg["daq"]["usb6210"]["device"])
         spd, sdm = SpdReel(cfg["instruments"]["alimentation"]), SdmReel(cfg["instruments"]["multimetre"])
         idn = {"daq": daq.identite(), "spd": spd.demander("*IDN?"), "sdm": sdm.demander("*IDN?")}
+        lire_amb = None
+        if not args.sans_phidget:
+            lire_amb, idn["ambiance"] = lecteur_phidget(cfg["phidget"])
     for k, v in idn.items():
         print(f"  {k} : {v}")
     s = Session(args, dossier, daq, idn)
+    if lire_amb:
+        s.ambiance = Ambiance(lire_amb, dossier / f"{horodatage(debut_session)}_P0.1_ambiance.csv",
+                              periode=0.2 if args.simulation else 10.0, source=idn["ambiance"])
+        s.ambiance.demarrer()
+        print(f"  ambiance : {s.ambiance.derniere} °C (journal toutes les 10 s)")
 
     def set_cablage(c):
         if args.simulation:
@@ -417,6 +499,10 @@ def main() -> int:
             except Exception:  # noqa: BLE001
                 print("ATTENTION : impossible de confirmer l'arrêt du SPD CH1. Le couper à la main.")
 
+    if s.ambiance:
+        s.ambiance.arreter()
+        s.fichiers.append({"fichier": s.ambiance.chemin.name, "partie": "ambiance",
+                           "sha256": sha256(s.ambiance.chemin)})
     temp_fin = nombre_ou_rien(demander("\n[11] Température ambiante à la fin (°C, vide si inconnue) :", auto))
 
     if lignes_c:
@@ -435,7 +521,9 @@ def main() -> int:
             "debut": debut_session.isoformat(timespec="seconds"),
             "fin": maintenant().isoformat(timespec="seconds"),
             "parties_executees": sorted(parties),
-            "ecart_protocole": None if parties == {"A", "B", "C"} else "parties partielles",
+            "ecart_protocole": "; ".join(
+                e for e in [None if parties == {"A", "B", "C"} else "parties partielles",
+                            "sans sonde d'ambiance 1124" if args.sans_phidget else None] if e) or None,
             "instruments": idn,
             "temperature_C": {"debut": args.temp_debut, "fin": temp_fin},
             "remarques": args.remarques, "fichiers": s.fichiers,

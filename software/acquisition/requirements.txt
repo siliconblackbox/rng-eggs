@@ -6,3 +6,4 @@ zeroconf        # optionnel pour pyvisa-py (découverte HiSLIP/mDNS)
 pyyaml>=6
 numpy>=1.26
 nidaqmx>=1.0    # nécessite aussi le pilote NI-DAQmx installé sous Windows
+Phidget22       # InterfaceKit 1018 (sonde 1124) ; nécessite aussi les pilotes Phidget22 sous Windows
