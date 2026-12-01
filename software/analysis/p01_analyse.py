@@ -310,9 +310,14 @@ def main() -> int:
         "A_rms_0_1kHz_uV": {k: round(rms_bande(*dsp(charger(mp)[0], 100_000), bande=(0.5, 1000)) * 1e6, 3)
                             for k, mp in ((p.name.split("_")[3], p) for p in par_partie["A"])},
     }
+    # histogramme par code du convertisseur (une barre par code, à sa tension étalonnée)
+    codes, nb = np.unique(vA, return_counts=True)
+    pas_reel = float(np.median(np.diff(codes)))
+    res["exploratoire"]["A_0p2V_pas_reel_apres_etalonnage_uV"] = round(pas_reel * 1e6, 3)
+    res["exploratoire"]["A_0p2V_codes_absents_entre_min_et_max"] = int(round((codes[-1] - codes[0]) / pas_reel)) + 1 - len(codes)
     fig, ax = plt.subplots(figsize=(7, 4))
-    ax.hist(vA * 1e6, bins=np.arange(vA.min(), vA.max() + lsb(0.2), lsb(0.2)) * 1e6 - lsb(0.2) * 5e5)
-    ax.set_xlabel("Tension (µV)")
+    ax.bar(codes * 1e6, nb, width=pas_reel * 0.8e6)
+    ax.set_xlabel("Tension (µV) — une barre par code du convertisseur")
     ax.set_ylabel("Nombre d'échantillons")
     ax.set_title(f"P0.1 A, ±0,2 V — histogramme (exploratoire) ({sid})")
     fig.tight_layout()
