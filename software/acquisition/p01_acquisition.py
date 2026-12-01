@@ -123,7 +123,10 @@ class DaqReel:
         self.dev = nidaqmx.system.Device(device)
 
     def identite(self) -> str:
-        return f"{self.dev.product_type}, SN {self.dev.dev_serial_num:X}"
+        sn = getattr(self.dev, "serial_num", None)
+        if sn is None:  # nidaqmx < 0.7
+            sn = self.dev.dev_serial_num
+        return f"{self.dev.product_type}, SN {sn:08X}"
 
     def temperature(self):
         try:
