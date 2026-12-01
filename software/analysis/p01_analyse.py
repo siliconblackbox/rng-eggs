@@ -52,6 +52,17 @@ CRITERES = {
 }
 
 
+def natif(o):
+    """Convertit récursivement les types numpy en types Python (pour YAML)."""
+    if isinstance(o, dict):
+        return {k: natif(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [natif(v) for v in o]
+    if isinstance(o, np.generic):
+        return o.item()
+    return o
+
+
 def lsb(gamme: float) -> float:
     return 2 * gamme / 65536
 
@@ -309,6 +320,7 @@ def main() -> int:
     plt.close(fig)
 
     sortie = PROC / f"P0.1_{sid}_resultats.yaml"
+    res = natif(res)
     sortie.write_text(yaml.safe_dump(res, allow_unicode=True, sort_keys=False), encoding="utf-8")
     print("\nCritères :")
     for k, v in res["criteres"].items():
