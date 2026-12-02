@@ -266,7 +266,7 @@ class Ambiance:
 
     def demarrer(self) -> None:
         with open(self.chemin, "w", newline="", encoding="utf-8") as f:
-            f.write("horodatage,temperature_C,rapport_tension,source\n")
+            csv.writer(f).writerow(["horodatage", "temperature_C", "rapport_tension", "source"])
         self._mesurer()
         self._fil.start()
 
@@ -278,9 +278,10 @@ class Ambiance:
             print(f"     (ambiance : lecture impossible : {e})")
         self.derniere = t
         with open(self.chemin, "a", newline="", encoding="utf-8") as f:
-            f.write(f"{maintenant().isoformat(timespec='seconds')},"
-                    f"{'' if t is None else f'{t:.3f}'},{'' if ratio is None else f'{ratio:.6f}'},"
-                    f"{self.source}\n")
+            csv.writer(f).writerow([maintenant().isoformat(timespec="seconds"),
+                                    "" if t is None else f"{t:.3f}",
+                                    "" if ratio is None else f"{ratio:.6f}",
+                                    self.source])
         self.n += 1
 
     def _boucle(self) -> None:
@@ -516,6 +517,10 @@ def main() -> int:
             w.writerows(lignes_c)
         s.fichiers.append({"fichier": resume.name, "partie": "C-resume", "sha256": sha256(resume)})
 
+    sommes = dossier / f"{horodatage(debut_session)}_P0.1_SHA256SUMS"
+    with open(sommes, "w", encoding="utf-8", newline="\n") as f:
+        for e in s.fichiers:
+            f.write(f"{e['sha256']}  {e['fichier']}\n")
     journal = dossier / f"{horodatage(debut_session)}_P0.1_session.yaml"
     with open(journal, "w", encoding="utf-8") as f:
         yaml.safe_dump({

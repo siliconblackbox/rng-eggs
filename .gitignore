@@ -37,11 +37,11 @@ site/node_modules/
 site/.astro/
 
 # --- Données ---
-# Les données brutes SONT versionnées par défaut (traçabilité).
-# Fichiers volumineux (> ~50 Mo) : à passer sous Git LFS ou à archiver sur Zenodo.
-# Décommenter au besoin :
-# experiments/**/data/raw/*.bin
-# experiments/**/data/raw/*.tdms
+# Échantillons bruts binaires : JAMAIS dans Git (voir docs/procedures/gestion_donnees.md).
+# Travail courant : Google Drive (Conscience_globale/donnees_brutes/) ; publication : Zenodo (DOI).
+# Les fiches .meta.yaml, les SHA256SUMS, les CSV, les journaux et les résultats SONT versionnés.
+experiments/**/data/raw/*.bin
+experiments/**/data/raw/*.tdms
 
 # Essais à blanc et simulations des scripts d'acquisition (non versionnés)
 experiments/*/essais/
