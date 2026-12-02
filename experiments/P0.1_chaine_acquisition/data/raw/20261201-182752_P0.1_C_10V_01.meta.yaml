@@ -1,0 +1,47 @@
+schema_version: 1
+mesure:
+  fichier: 20261201-182752_P0.1_C_10V_01.bin
+  sha256: fe0c102f34c8857dd60c656c4414b64bb83b8a0237f57be71ff18425df21b2a5
+  experience: P0.1_chaine_acquisition
+  partie: C
+  protocole_commit: b928c326cd12f84ffa4bfe81845139a85d250e01
+  logiciel_commit: e62626fe784a843f032fdc94df2ded5d014278cd
+  logiciel: software/acquisition/p01_acquisition.py
+  type: mesure
+  operateur: Steve Beaulieu
+  debut: '2026-12-01T18:27:52-05:00'
+  fin: '2026-12-01T18:27:53-05:00'
+montage:
+  unite: aucune (chaîne d'acquisition seule)
+  configuration: SPD
+  point_de_mesure: Dev1/ai0 différentiel, bornes 15/16, 16 reliée à 28
+acquisition:
+  instrument: NI USB-6210
+  idn: USB-6210, SN 013271B1
+  canaux:
+  - ai0
+  configuration_entree: DIFF
+  gamme_V: 10.0
+  frequence_echantillonnage_Hz: 10000
+  duree_s: 1
+  format: int16 brut petit-boutiste, V = somme(c[i]*brut**i)
+  temperature_carte_C: 32.11
+  coefficients_echelle:
+  - 0.11923982632810212
+  - 0.00032894896575650506
+  - 1.0608153825387453e-14
+  - 1.4230537655976032e-18
+  frequence_reelle_Hz: 10000.0
+  gamme_reelle_V:
+  - -10.0
+  - 10.0
+  nombre_echantillons: 10000
+environnement:
+  temperature_C: 22.303
+  source_temperature: Phidget PhidgetInterfaceKit 8/8/8 SN 317239, voie 0, sonde 1124
+  temperature_C_manuelle_debut_session: 23.0
+  remarques: auto-étalonnage 2026-12-01 16:37, carte 32,4 °C
+verification_croisee:
+  consigne_V: 2.5
+  sens: montee
+  gamme_sdm_V: 6.0

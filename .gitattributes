@@ -10,3 +10,6 @@
 *.tdms binary
 *.h5   binary
 *.npy  binary
+
+# Données brutes : conserver les octets exacts (les empreintes SHA-256 en dépendent)
+experiments/**/data/raw/** -text

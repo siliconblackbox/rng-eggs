@@ -1,0 +1,111 @@
+experience: P0.1_chaine_acquisition
+type: mesure
+protocole_commit: b928c326cd12f84ffa4bfe81845139a85d250e01
+logiciel_commit: e62626fe784a843f032fdc94df2ded5d014278cd
+debut: '2026-12-01T16:43:37-05:00'
+fin: '2026-12-01T18:45:30-05:00'
+parties_executees:
+- A
+- B
+- C
+ecart_protocole: null
+instruments:
+  daq: USB-6210, SN 013271B1
+  spd: Siglent Technologies,SPD3303X-E,SPD3XIED5R8322,1.01.01.02.07R2,V3.0
+  sdm: Siglent Technologies,SDM3045X,SDM34FBX5R1459,5.01.01.06R1
+  ambiance: Phidget PhidgetInterfaceKit 8/8/8 SN 317239, voie 0, sonde 1124
+temperature_C:
+  debut: 23.0
+  fin: 22.7
+remarques: auto-étalonnage 2026-12-01 16:37, carte 32,4 °C
+fichiers:
+- fichier: 20261201-164339_P0.1_temoin-debut_0p2V_01.bin
+  partie: temoin-debut
+  gamme_V: 0.2
+  sha256: b470056335af50cafb965dd281bbdae0a63d399cab1bc87a8c3f5bf5cd60224e
+- fichier: 20261201-164349_P0.1_A_0p2V_01.bin
+  partie: A
+  gamme_V: 0.2
+  sha256: 3f3757d7424cbd2355f4085c59a4afece24acffa6f7d3d4fe6da20fc64877d79
+- fichier: 20261201-164449_P0.1_A_1V_01.bin
+  partie: A
+  gamme_V: 1.0
+  sha256: 7f6afa41d00f152f3b9dd7c64f24c37d3bddfb147a0c967dc7d7298c84d391a4
+- fichier: 20261201-164549_P0.1_A_10V_01.bin
+  partie: A
+  gamme_V: 10.0
+  sha256: 7ef24ae558a459ba41b0b9c62f545935b61495618af1b74e4c42e77c7fcf6f00
+- fichier: 20261201-164650_P0.1_B_0p2V_01.bin
+  partie: B
+  gamme_V: 0.2
+  sha256: b0fe405d65a9baad87cf6cc96cdd2500caadcaa1a8b2abe91121666e5a8bd25d
+- fichier: 20261201-182513_P0.1_C_0p2V_01.bin
+  partie: C
+  gamme_V: 0.2
+  sha256: 80dad39379e6c9035e77ee8e6e1d72e731a052fc41b49b37e0f0723c3ca44bb1
+- fichier: 20261201-182528_P0.1_C_0p2V_02.bin
+  partie: C
+  gamme_V: 0.2
+  sha256: 140296cf6c3d105d41b4d611dac375e5929e3f094e0be8c71496cd2a58c33343
+- fichier: 20261201-182544_P0.1_C_0p2V_03.bin
+  partie: C
+  gamme_V: 0.2
+  sha256: 77d8542ef7a7bd51ed35737ef36e8bab5b1bcd38c8ff419a74b956dd6b68541c
+- fichier: 20261201-182600_P0.1_C_0p2V_04.bin
+  partie: C
+  gamme_V: 0.2
+  sha256: b8f7d03c0d0eee1be720f318c4bdb8f14a9be66cd81b878a6035b244f5b37a76
+- fichier: 20261201-182616_P0.1_C_0p2V_05.bin
+  partie: C
+  gamme_V: 0.2
+  sha256: 13ac7baf2da2fa0a9b93cfa71857e968b08aee43c3d417a7b3324493c72d8442
+- fichier: 20261201-182632_P0.1_C_1V_01.bin
+  partie: C
+  gamme_V: 1.0
+  sha256: 2d33ef1166b22a950eb1dc151cf2263594a47224b3530bda4572fb778ea70d18
+- fichier: 20261201-182648_P0.1_C_1V_02.bin
+  partie: C
+  gamme_V: 1.0
+  sha256: a402e232a79c26409afb622878b3d1420bd5842f860dbf3519e4743663912b24
+- fichier: 20261201-182704_P0.1_C_1V_03.bin
+  partie: C
+  gamme_V: 1.0
+  sha256: d89424a1b2ef9925f9bdcb0a69cc6e46504fa9d4f13aac4a68917d4d1d52600d
+- fichier: 20261201-182720_P0.1_C_1V_04.bin
+  partie: C
+  gamme_V: 1.0
+  sha256: 9b14b52b522a42d8330a9bade9664fc9cfd9a7f1e21e722cbf349a3a3369218c
+- fichier: 20261201-182736_P0.1_C_1V_05.bin
+  partie: C
+  gamme_V: 1.0
+  sha256: 5d15017d0e4d18bdd38e2fdc45d57feaa9a0000d4dca121d30cea993cec76d49
+- fichier: 20261201-182752_P0.1_C_10V_01.bin
+  partie: C
+  gamme_V: 10.0
+  sha256: fe0c102f34c8857dd60c656c4414b64bb83b8a0237f57be71ff18425df21b2a5
+- fichier: 20261201-182808_P0.1_C_10V_02.bin
+  partie: C
+  gamme_V: 10.0
+  sha256: 340a2c72b43010652002845aa6e04c44f795e269000fd68f7bddc8e27dea398e
+- fichier: 20261201-182824_P0.1_C_10V_03.bin
+  partie: C
+  gamme_V: 10.0
+  sha256: 7adb2b9936393584c51a811ea0befc95e9a9bc16e62329eff878c3b2974aa79c
+- fichier: 20261201-182839_P0.1_C_10V_04.bin
+  partie: C
+  gamme_V: 10.0
+  sha256: 7060f78bd9e31e8657131f4a41fd16507fcc4bbb1c8766e36980ad54e5ba8726
+- fichier: 20261201-182855_P0.1_C_10V_05.bin
+  partie: C
+  gamme_V: 10.0
+  sha256: 4458c031446ab07e4237f3ab62db379af92c3acebc1b24ce4d7cc7df637f83fb
+- fichier: 20261201-184503_P0.1_temoin-fin_0p2V_01.bin
+  partie: temoin-fin
+  gamme_V: 0.2
+  sha256: 5647e9f1a9053ce6ae4707e311afdce71678906ae050e5bb342c1c063a5841ca
+- fichier: 20261201-164337_P0.1_ambiance.csv
+  partie: ambiance
+  sha256: 53c37656c2e5b341baf1996fe259cc8626bc84cf9fc1c951b8fb6b020e524c7e
+- fichier: 20261201-164337_P0.1_C_resume.csv
+  partie: C-resume
+  sha256: 7479d97f9df60b99cd0fac099f4a553992d8b5b3eb577a68271cfe5dc339ea7f

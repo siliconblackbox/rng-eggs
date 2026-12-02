@@ -1,0 +1,291 @@
+session: 20261201-164337
+protocole_commit: b928c326cd12f84ffa4bfe81845139a85d250e01
+logiciel_acquisition_commit: e62626fe784a843f032fdc94df2ded5d014278cd
+logiciel_analyse_commit: 3b605765b4ae4ad2f2e5ca684353a8fe5a904620
+parametres:
+  bande_Hz:
+  - 1000.0
+  - 34000.0
+  welch_nperseg: 65536
+  welch_recouvrement: 0.5
+  fenetre: hann
+  seuil_raie_dB: 20.0
+  fenetre_mediane_Hz: 150.0
+A:
+  0.2V:
+    gamme_V: 0.2
+    moyenne_uV: 3.182
+    ecart_type_uV: 12.061
+    rms_1_34kHz_uV: 8.944
+    lsb_uV: 6.104
+    temperature_carte_C: 32.61
+    temperature_ambiante_C: 22.992
+    raies: []
+    fraction_puissance_raies: 0.0
+  1V:
+    gamme_V: 1.0
+    moyenne_uV: 0.11
+    ecart_type_uV: 26.504
+    rms_1_34kHz_uV: 21.117
+    lsb_uV: 30.518
+    temperature_carte_C: 32.62
+    temperature_ambiante_C: 22.992
+    raies: []
+    fraction_puissance_raies: 0.0
+  10V:
+    gamme_V: 10.0
+    moyenne_uV: -36.511
+    ecart_type_uV: 229.817
+    rms_1_34kHz_uV: 185.396
+    lsb_uV: 305.176
+    temperature_carte_C: 32.62
+    temperature_ambiante_C: 22.992
+    raies: []
+    fraction_puissance_raies: 0.0
+temoins:
+  temoin-debut:
+    gamme_V: 0.2
+    moyenne_uV: 2.927
+    ecart_type_uV: 12.05
+    rms_1_34kHz_uV: 8.945
+    lsb_uV: 6.104
+    temperature_carte_C: 32.58
+    temperature_ambiante_C: 22.992
+  temoin-fin:
+    gamme_V: 0.2
+    moyenne_uV: 2.213
+    ecart_type_uV: 12.409
+    rms_1_34kHz_uV: 9.078
+    lsb_uV: 6.104
+    temperature_carte_C: 32.03
+    temperature_ambiante_C: 22.036
+  difference_fin_moins_debut:
+    moyenne_uV: -0.714
+    rms_1_34kHz_uV: 0.133
+B:
+  duree_s: 3600.0
+  moyenne_uV: 3.442
+  ecart_type_uV: 12.059
+  rms_blocs_10s_moyen_uV: 12.03
+  cv_rms_blocs_10s_pct: 0.247
+  moyennes_blocs_60s_min_uV: 2.366
+  moyennes_blocs_60s_max_uV: 5.248
+  derive_max_moins_min_uV: 2.882
+  temperature_ambiante_C:
+    min: 22.37
+    max: 22.992
+C:
+  points:
+  - gamme_V: 0.2
+    point: 1
+    sens: montee
+    sdm_V: 0.049203029285
+    daq_V: 0.04921106230250911
+    ecart_uV: 8.03
+    ecart_pct: 0.0163
+    seuil_C7_uV: 110.61
+    C7: true
+    sdm_derive_uV: -0.52
+  - gamme_V: 0.2
+    point: 2
+    sens: montee
+    sdm_V: 0.09980835141500002
+    daq_V: 0.09981795603949556
+    ecart_uV: 9.6
+    ecart_pct: 0.0096
+    seuil_C7_uV: 211.82
+    C7: true
+    sdm_derive_uV: 14.77
+  - gamme_V: 0.2
+    point: 3
+    sens: montee
+    sdm_V: 0.17975739215
+    daq_V: 0.17978999704783624
+    ecart_uV: 32.6
+    ecart_pct: 0.0181
+    seuil_C7_uV: 371.72
+    C7: true
+    sdm_derive_uV: 15.48
+  - gamme_V: 0.2
+    point: 4
+    sens: descente
+    sdm_V: 0.09982756702
+    daq_V: 0.09983431192742541
+    ecart_uV: 6.74
+    ecart_pct: 0.0068
+    seuil_C7_uV: 211.86
+    C7: true
+    sdm_derive_uV: 14.87
+  - gamme_V: 0.2
+    point: 5
+    sens: descente
+    sdm_V: 0.049227716135
+    daq_V: 0.0492271278766372
+    ecart_uV: -0.59
+    ecart_pct: -0.0012
+    seuil_C7_uV: 110.66
+    C7: true
+    sdm_derive_uV: -6.2
+  - gamme_V: 1.0
+    point: 1
+    sens: montee
+    sdm_V: 0.25011485975
+    daq_V: 0.2501359631717207
+    ecart_uV: 21.1
+    ecart_pct: 0.0084
+    seuil_C7_uV: 561.26
+    C7: true
+    sdm_derive_uV: -3.32
+  - gamme_V: 1.0
+    point: 2
+    sens: montee
+    sdm_V: 0.4999865996
+    daq_V: 0.5000469366191397
+    ecart_uV: 60.34
+    ecart_pct: 0.0121
+    seuil_C7_uV: 1061.01
+    C7: true
+    sdm_derive_uV: -15.27
+  - gamme_V: 1.0
+    point: 3
+    sens: montee
+    sdm_V: 0.9004064219
+    daq_V: 0.9004992063216567
+    ecart_uV: 92.78
+    ecart_pct: 0.0103
+    seuil_C7_uV: 1861.85
+    C7: true
+    sdm_derive_uV: 16.29
+  - gamme_V: 1.0
+    point: 4
+    sens: descente
+    sdm_V: 0.49993743075
+    daq_V: 0.49998778064828986
+    ecart_uV: 50.35
+    ecart_pct: 0.0101
+    seuil_C7_uV: 1060.91
+    C7: true
+    sdm_derive_uV: -12.16
+  - gamme_V: 1.0
+    point: 5
+    sens: descente
+    sdm_V: 0.25000102544999997
+    daq_V: 0.250022140180252
+    ecart_uV: 21.11
+    ecart_pct: 0.0084
+    seuil_C7_uV: 561.04
+    C7: true
+    sdm_derive_uV: 14.13
+  - gamme_V: 10.0
+    point: 1
+    sens: montee
+    sdm_V: 2.499572338
+    daq_V: 2.5005504788790183
+    ecart_uV: 978.14
+    ecart_pct: 0.0391
+    seuil_C7_uV: 5609.5
+    C7: true
+    sdm_derive_uV: 15.31
+  - gamme_V: 10.0
+    point: 2
+    sens: montee
+    sdm_V: 4.999221615999999
+    daq_V: 5.001123776681068
+    ecart_uV: 1902.16
+    ecart_pct: 0.038
+    seuil_C7_uV: 10608.79
+    C7: true
+    sdm_derive_uV: -27.64
+  - gamme_V: 10.0
+    point: 3
+    sens: montee
+    sdm_V: 8.997696229500002
+    daq_V: 9.001267387844882
+    ecart_uV: 3571.16
+    ecart_pct: 0.0397
+    seuil_C7_uV: 18605.74
+    C7: true
+    sdm_derive_uV: 1.49
+  - gamme_V: 10.0
+    point: 4
+    sens: descente
+    sdm_V: 4.999133283499999
+    daq_V: 5.0010602234983885
+    ecart_uV: 1926.94
+    ecart_pct: 0.0385
+    seuil_C7_uV: 10608.62
+    C7: true
+    sdm_derive_uV: -16.06
+  - gamme_V: 10.0
+    point: 5
+    sens: descente
+    sdm_V: 2.4995241525
+    daq_V: 2.5004524848697214
+    ecart_uV: 928.33
+    ecart_pct: 0.0371
+    seuil_C7_uV: 5609.4
+    C7: true
+    sdm_derive_uV: -8.59
+  droites:
+    1V:
+      pente: 1.0001112
+      erreur_gain_pct: 0.0111
+      ordonnee_uV: -4.22
+      residu_max_uV: 8.99
+      residu_max_lsb: 0.295
+    10V:
+      pente: 1.0004022
+      erreur_gain_pct: 0.0402
+      ordonnee_uV: -68.94
+      residu_max_uV: 41.69
+      residu_max_lsb: 0.137
+criteres:
+  C1:
+    enonce: '|moyenne| ≤ 100 µV (A, ±0,2 V)'
+    valeur: +3.2 µV
+    verdict: respecté
+  C2:
+    enonce: bruit 1–34 kHz ≤ 30 µV eff. (A, ±0,2 V)
+    valeur: 8.94 µV eff.
+    verdict: respecté
+  C3:
+    enonce: bruit 1–34 kHz ≤ 60 µV eff. (A, ±1 V)
+    valeur: 21.12 µV eff.
+    verdict: respecté
+  C4:
+    enonce: puissance des raies ≤ 10 % de la puissance de bande (A, ±0,2 V)
+    valeur: 0.00 % (0 raie(s))
+    verdict: respecté
+  C5:
+    enonce: CV du RMS par blocs de 10 s ≤ 5 % (B)
+    valeur: 0.25 %
+    verdict: respecté
+  C6:
+    enonce: max − min des moyennes par blocs de 60 s ≤ 20 µV (B)
+    valeur: 2.88 µV
+    verdict: respecté
+  C7:
+    enonce: '|6210 − SDM| ≤ 0,2 % de la lecture + 2 LSB (C, chaque point)'
+    valeur: 15/15 points ; écart max 0.040 %
+    verdict: respecté
+  C8:
+    enonce: résidus de la droite 6210 = f(SDM) ≤ 3 LSB (C, ±1 V et ±10 V)
+    valeur: '±1V : 0.29 LSB ; ±10V : 0.14 LSB'
+    verdict: respecté
+verdict_global: conforme
+exploratoire:
+  avertissement: 'Analyses exploratoires : sans incidence sur le verdict.'
+  A_0p2V_asymetrie: -0.0232
+  A_0p2V_aplatissement_exces: 0.0474
+  A_0p2V_autocorrelation_decalages_1_2_3_5_10:
+  - 0.1646
+  - 0.164
+  - 0.1679
+  - 0.1676
+  - 0.169
+  A_rms_0_1kHz_uV:
+    0p2V: 5.069
+    1V: 6.29
+    10V: 34.162
+  A_0p2V_pas_reel_apres_etalonnage_uV: 6.582
+  A_0p2V_codes_absents_entre_min_et_max: 0
