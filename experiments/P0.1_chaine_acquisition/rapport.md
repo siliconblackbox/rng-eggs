@@ -135,8 +135,18 @@ Ces résultats ne font pas partie du verdict.
   signal présent à l'entrée et non d'un artefact du convertisseur. Elle représente
   l'essentiel du bruit sous 1 kHz (RMS 0,5 Hz–1 kHz : 5,1 µV à ±0,2 V) et explique
   l'autocorrélation d'environ 0,165, presque constante aux décalages de 1 à 10
-  échantillons. Elle se situe hors de la bande utile de RNG-01. Son origine reste à
-  identifier.
+  échantillons. Elle se situe hors de la bande utile de RNG-01.
+  *Diagnostic complémentaire du 2026-12-04* (`software/acquisition/diag_spectre.py`, 10 s
+  à 100 kS/s sur `ai0`, ±0,2 V, entrée en court-circuit ; 5 essais, résultats dans
+  `essais/diag_spectre.csv`, non versionné) : la raie ne change pas quand on éteint
+  l'ampoule DEL au-dessus du montage, quand on éloigne la 6210 des blocs d'alimentation
+  TP-Link, ni quand on remplace le câble USB. Son amplitude croît régulièrement avec le
+  temps depuis la mise sous tension (2,83 → 4,01 µV en 12 min), en même temps que le
+  décalage (−25,4 → −11,9 µV) et que la fréquence de deux pics de découpage
+  (≈ 26,2 → 27,6 kHz et ≈ 37,7 → 39,1 kHz), vers la valeur mesurée en session après
+  30 min de mise sous tension (4,8 µV). Interprétation retenue : une source liée à la
+  carte ou à son alimentation, dépendant de sa mise en température, et non à
+  l'environnement. La recherche est arrêtée.
 - **Distribution** (A, ±0,2 V) : asymétrie −0,023, aplatissement en excès +0,047 ; les
   14 codes du convertisseur entre le minimum et le maximum sont tous présents.
 - **Pas réel après étalonnage** : 6,58 µV sur la gamme ±0,2 V (pas nominal 6,10 µV). La
@@ -176,13 +186,15 @@ décalage est passé d'environ +20 µV à +3 µV.
 - La partie B, à 10 kS/s, ne couvre que 0–5 kHz.
 - Une seule session ; les résultats valent pour cet exemplaire de la carte, à cette date et
   dans cet environnement.
-- L'origine de la raie à 28,9 Hz n'est pas identifiée.
+- L'origine exacte de la raie à 28,9 Hz n'est pas identifiée ; les causes extérieures
+  testées sont écartées (§ 5.2).
 
 ## 8. Suite
 
 - Chaîne d'acquisition **validée** pour la phase 1. La partie A, en version courte
   (±0,2 V, 60 s), servira de témoin en début de chaque campagne.
-- Identifier la source de la raie à 28,9 Hz (arrêt successif des appareils du bureau).
+- Raie à 28,9 Hz : recherche close (§ 5.2). Respecter les 30 min de mise sous tension
+  avant toute mesure, comme le prévoient les protocoles.
 - Tenir compte du bruit du SPD3303X-E (≈ 75 µV eff.) pour l'alimentation de RNG-01.
 - P0.2 : comparaison des capteurs de température (point de glace, PT100 de référence).
 - Verser les photos du montage dans `figures/`.
