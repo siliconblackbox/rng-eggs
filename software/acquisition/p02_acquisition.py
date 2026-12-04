@@ -50,7 +50,7 @@ from p01_acquisition import (DaqReel, Scpi, commit_logiciel, demander, git,  # n
 DEPOT = ICI.parents[1]
 EXPERIENCE = "P0.2_capteurs_temperature"
 DOSSIER_EXP = DEPOT / "experiments" / EXPERIENCE
-PROTOCOLE_COMMIT = "5a094fd"   # v1.0
+PROTOCOLE_COMMIT = "56ea843"   # v1.1 (v1.0 : 5a094fd)
 LOGICIEL = "software/acquisition/p02_acquisition.py"
 
 CANAUX = [  # (voie, repère, gamme ±V, bornes) — protocole § 4.2
