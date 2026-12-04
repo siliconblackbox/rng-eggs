@@ -7,7 +7,7 @@
 | Champ | Valeur |
 |---|---|
 | Identifiant | P0.2 |
-| Version | 1.0 |
+| Version | 1.1 |
 | Auteur | Steve Beaulieu, ing. |
 | Date de rédaction | 2026-12-02, révisé le 2026-12-03 |
 | Commit de gel | *(à remplir)* |
@@ -97,8 +97,10 @@ vitesse lente, câblé ainsi :
 Le courant passe par le fil blanc et le rouge A ; le rouge B, sans courant, ramène la tension
 du bas de l'élément. La valeur lue vaut **R_lue = R_PT100 + R_blanc**.
 
-**Compensation des fils :** au début et à la fin de chaque partie, on mesure la boucle
-rouge A – rouge B en 4W (HI + HI Sense sur rouge A, LO + LO Sense sur rouge B) : R_rr.
+**Compensation des fils :** on mesure la boucle rouge A – rouge B en 4W (HI + HI Sense sur
+rouge A, LO + LO Sense sur rouge B) : R_rr. Elle est mesurée juste avant chaque branchement
+en pseudo-4 fils (étapes 6a et 7b) et, pour la référence, une dernière fois à la fin de la
+partie B (étape 10), une fois qu'il n'y a plus rien à enregistrer.
 En supposant les trois fils identiques, R_PT100 = R_lue − R_rr / 2.
 
 Les fils ne sont **jamais** changés ni débranchés entre les parties A et B pour la sonde de
@@ -199,7 +201,8 @@ fils passant par le côté.
 - Voie `ai0` en court-circuit, enregistrée en continu dans la même tâche que les capteurs :
   révèle toute perturbation commune (diaphonie entre voies, parasite).
 - Rail +5 V enregistré en continu (`ai6`).
-- R_rr mesurée au début et à la fin de chaque partie : révèle un changement de contact.
+- R_rr de la référence mesurée à l'étape 7b et à l'étape 10 : révèle un changement des fils
+  ou des contacts pendant la partie B.
 
 ## 8. Procédure
 
@@ -238,8 +241,9 @@ fils passant par le côté.
    d'ici la sonde de référence n'est **plus débranchée** jusqu'à la fin de la partie B.
 
 **Partie B — Paliers d'eau dans le thermos (≈ 2 h 15)**
-8. Sécher la PT100 de référence. Former le bloc (§ 4.4) et le mettre en double sachet.
-   Mesurer R_rr.
+8. Sécher la PT100 de référence **sans la débrancher**. Former le bloc (§ 4.4) et le mettre
+   en double sachet. R_rr n'est pas remesurée ici : la valeur de l'étape 7b sert de valeur de
+   début de partie B (la mesurer obligerait à déplacer les pinces du fil blanc).
 9. Pour chaque palier, dans l'ordre croissant — **≈ 8 °C** (eau du réfrigérateur),
    **≈ 15 °C**, **≈ ambiante**, **≈ 30 °C**, **≈ 38 °C** (mélanges avec l'eau chaude du
    robinet) :
@@ -267,7 +271,8 @@ Script : `software/analysis/p02_analyse.py`.
 
 1. **Mise en commun du temps** : toutes les grandeurs sont ramenées à des moyennes sur des
    fenêtres de 10 s, horodatées sur l'horloge de `daq-win11`.
-2. **PT100** : R_PT100 = R_lue − R_rr / 2 (R_rr moyenne du début et de la fin de la partie) ;
+2. **PT100** : R_PT100 = R_lue − R_rr / 2 (partie A : R_rr de l'étape 6a, ou 7b pour la
+   fenêtre de la référence ; partie B : moyenne des R_rr des étapes 7b et 10) ;
    R → T par IEC 60751 (α = 0,003 85, R₀ = 100 Ω) ; correction au point de glace :
    T_corr = T(R_PT100 − ΔR₀), où ΔR₀ = R_PT100(0 °C) − 100,000 Ω, calculé sur la fenêtre de
    l'étape 7b. L'écart entre les fenêtres 6c et 7b de la sonde de référence (effet du
@@ -324,3 +329,4 @@ température interne de la 6210.
 | Version | Date | Modification | Justification |
 |---|---|---|---|
 | 1.0 | 2026-12-03 | Version initiale, approuvée avant mesure | — |
+| 1.1 | 2026-12-03 | R_rr de la référence : plus de mesure à l'étape 8 ; valeurs de 7b et 10 (§ 4.1, 7, 8, 9) | Incohérence relevée à l'écriture du script, avant toute mesure : mesurer R_rr à l'étape 8 obligeait à débrancher la référence, ce que l'étape 7b interdit |
