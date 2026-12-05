@@ -17,6 +17,8 @@ aux deux œufs ; GND (analogique) et GND_D (numérique) ne sont jamais reliés.
   broches utilisées seulement), déclaré dans `kicad/sym-lib-table`.
 - `schematics/rng-egg_v1_schema.pdf` : export PDF du schéma.
 - `tools/gen_rng_egg.py` : script qui a généré le schéma (kiutils + bibliothèques KiCad).
+- `bom/rng-egg_v1_bom.csv` : nomenclature des deux œufs (quantités par œuf, repères du schéma).
+- Vue d'ensemble de la version 1 : `media/schemas/rng-eggs_v1_vue_ensemble.svg` (et `.png`).
 
 ## État du schéma (révision 0.1)
 

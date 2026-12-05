@@ -1,0 +1,35 @@
+﻿Composant,Valeur / boîtier,Œuf A,Œuf B,Total,Repères,Notes,Catégorie
+NE5532P,"Ampli op double, DIP-8",1,1,2,U1,Étages 1 et 2,Circuits intégrés
+LM393P,"Comparateur double, DIP-8",1,1,2,U2,"U2B inutilisé : + à GND, − à VREF",Circuits intégrés
+4N25,"Optocoupleur, DIP-6",1,1,2,U3,Sépare GND et GND_D,Circuits intégrés
+SN74HC14N,"Trigger de Schmitt, DIP-14",1,1,2,U5,5 portes inutilisées : entrées à GND_D,Circuits intégrés
+LM35DZ,"Capteur de température, TO-92",1,1,2,U6,"Collé près de la source, branché côté GND_D (3 en main)",Circuits intégrés
+2N3904BU,"Transistor NPN, TO-92",1,0,1,Q1,"Œuf A seulement ; jonction B-E en inverse, collecteur en l'air. Sortir 1 ou 2 de rechange",Source
+Zener 1 W 1N4736A,"6,8 V",0,1,1,DZ1,Essai au banc ; une seule Zener restera,Source
+Zener 1 W 1N4737A,"7,5 V",0,1,1,DZ1,Essai au banc,Source
+Zener 1 W 1N4738A,"8,2 V",0,1,1,DZ1,Essai au banc,Source
+Résistance 1/4 W,75 Ω,1,1,2,R11,Sortie du LM35,Résistances
+Résistance 1/4 W,1 kΩ,2,2,4,"R5, R7",,Résistances
+Résistance 1/4 W,"3,3 kΩ",1,1,2,R8,"Sortir aussi 1 k et 2,2 k pour ajuster les fronts",Résistances
+Résistance 1/4 W,"4,7 kΩ",2,2,4,"R1, R3",,Résistances
+Résistance 1/4 W,10 kΩ,3,3,6,"R4, R20, R21",1 % de préférence pour R20 et R21 (VREF),Résistances
+Résistance 1/4 W,100 kΩ,1,1,2,R10 (R_bias),"Sortir aussi 47 k, 220 k et 470 k pour les essais de courant",Résistances
+Résistance 1/4 W,220 kΩ,1,1,2,R2,,Résistances
+Résistance 1/4 W,470 kΩ,1,1,2,R9,Sortir aussi 100 k et 1 M pour ajuster,Résistances
+Potentiomètre multitour Bourns 3296Y-1-224LF,220 kΩ,1,1,2,RV1,Réglage du gain de l'étage 2,Résistances
+Condensateur céramique,22 pF,2,2,4,"C2, C4",C0G de préférence,Condensateurs
+Condensateur film ou céramique,33 nF,2,2,4,"C1, C3",,Condensateurs
+Condensateur céramique,100 nF,6,6,12,"C11, C12, C13, C14, C16, C21",Découplage au pied de chaque CI,Condensateurs
+Condensateur céramique,1 µF,1,1,2,C15,Sortie du LM35,Condensateurs
+Condensateur électrolytique ≥ 25 V,47 µF,2,2,4,"C10, C20",Entrée +12 V et VREF,Condensateurs
+W5500-EVB-Pico2,RP2350 + W5500,1,1,2,U4,Barrettes soudées le 5 décembre,Numérique
+"Barrette mâle 1×20, pas 2,54 mm",—,2,2,4,U4,Soudées sur les deux Pico le 5 décembre,Numérique
+"Module microSD 3,3 V",SPI,1,1,2,J2,Adafruit et DAOKAI en main,Numérique
+Carte microSD,"≤ 32 Go, FAT32",1,1,2,—,,Numérique
+Breadboard,pleine grandeur,1,1,2,—,Un par œuf (pas le Digilent),Montage
+Barrette 1×3 + cavalier,"pas 2,54 mm",1,1,2,JP1,Source ou témoin,Montage
+Fils de breadboard,jeu,1,1,2,—,,Montage
+Câble Ethernet,—,1,1,2,—,Vers le commutateur (VLAN des œufs),Montage
+Bloc USB 5 V + câble,—,1,1,2,—,Un par Pico ; vérifier le connecteur de la carte,Montage
+Résistances 10 kΩ + 100 Ω,diviseur 100:1,1,0,1,—,"Banc, séance 2 : Bode du AD2 ; réutilisé pour l'œuf B",Banc
+Condensateur 1 µF,film ou céramique,1,0,1,—,"Banc, séance 2 : liaison devant l'entrée du AD2",Banc
