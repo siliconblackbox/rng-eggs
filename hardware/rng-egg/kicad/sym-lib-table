@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "rng_eggs")(type "KiCad")(uri "${KIPRJMOD}/rng_eggs.kicad_sym")(options "")(descr "Symboles du projet rng-eggs"))
+)
